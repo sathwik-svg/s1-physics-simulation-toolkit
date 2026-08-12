@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Simulation Toolkit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Physics Simulation Toolkit</h1>
+    <p>Interactive Engineering Physics Simulations</p>
+</header>
+
+<main>
+
+<section class="card">
+    <h2>Projectile Motion</h2>
+
+    <div class="inputs">
+        <label>
+            Initial Velocity (m/s)
+            <input id="velocity" type="number" value="20" min="0">
+        </label>
+
+        <label>
+            Launch Angle (°)
+            <input id="angle" type="number" value="45" min="0" max="90">
+        </label>
+
+        <label>
+            Gravity (m/s²)
+            <input id="gravity" type="number" value="9.81" min="0.1">
+        </label>
+    </div>
+
+    <button onclick="simulateProjectile()">Run Simulation</button>
+
+    <div class="results">
+        <p>Time of Flight: <span id="time">-</span> s</p>
+        <p>Maximum Height: <span id="height">-</span> m</p>
+        <p>Range: <span id="range">-</span> m</p>
+    </div>
+
+    <canvas id="simulation" width="800" height="400"></canvas>
+</section>
+
+<section class="grid">
+
+<div class="card">
+    <h2>Newton's 2nd Law</h2>
+
+    <label>
+        Force (N)
+        <input id="force" type="number" value="100">
+    </label>
+
+    <label>
+        Mass (kg)
+        <input id="mass" type="number" value="10">
+    </label>
+
+    <button onclick="calculateForce()">Calculate</button>
+
+    <p>Acceleration: <strong id="acceleration">-</strong> m/s²</p>
+</div>
+
+<div class="card">
+    <h2>Kinetic Energy</h2>
+
+    <label>
+        Mass (kg)
+        <input id="keMass" type="number" value="10">
+    </label>
+
+    <label>
+        Velocity (m/s)
+        <input id="keVelocity" type="number" value="20">
+    </label>
+
+    <button onclick="calculateKE()">Calculate</button>
+
+    <p>Kinetic Energy: <strong id="kineticEnergy">-</strong> J</p>
+</div>
+
+<div class="card">
+    <h2>Free Fall</h2>
+
+    <label>
+        Height (m)
+        <input id="fallHeight" type="number" value="100">
+    </label>
+
+    <button onclick="calculateFall()">Calculate</button>
+
+    <p>Fall Time: <strong id="fallTime">-</strong> s</p>
+    <p>Impact Velocity: <strong id="impactVelocity">-</strong> m/s</p>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>S1 Physics Simulation Toolkit | Engineering Mathematics & Physics</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
